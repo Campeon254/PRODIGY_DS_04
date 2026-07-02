@@ -2,9 +2,11 @@
 import streamlit as st
 import joblib
 import pandas as pd
+from pathlib import Path
 
 # Load model
-model = joblib.load("sentiment_model.pkl")
+MODEL_PATH = Path(__file__).with_name("sentiment_model.pkl")
+model = joblib.load(MODEL_PATH)
 
 # Streamlit UI
 st.title("Twitter Entity Sentiment Analysis")
